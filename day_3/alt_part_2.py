@@ -1,24 +1,3 @@
-def part_1(banks: list[int]) -> int:
-    max_sum = 0
-    for bank in banks:
-        bank_str = str(bank)
-        max_first_digit, max_battery_idx = "0", 0
-        max_second_digit = "0"
-        # don't want to compare the last battery
-        for i in range(len(bank_str)-1):
-            if int(bank_str[i]) > int(max_first_digit):
-                max_battery_idx = i
-                max_first_digit = bank_str[i]
-
-        for i in range(max_battery_idx+1, len(bank_str)):
-            if int(bank_str[i]) > int(max_second_digit):
-                max_second_digit = bank_str[i]
-
-        num = max_first_digit + max_second_digit
-        max_sum += int(num)
-
-    return max_sum
-    
 def part_2(banks: list[int]) -> int:
     """
     Find length of each bank
@@ -60,5 +39,4 @@ with open("input.txt") as data:
     for batteries in data:
         banks.append(int(batteries))
 
-    print(f"part_1={part_1(banks)}")
     print(f"part_2={part_2(banks)}")
