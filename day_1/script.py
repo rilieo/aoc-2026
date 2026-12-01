@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-def multiply_ids(nums: list[int], reverse=False) -> int:
+def multiply_ids(nums: list[int], reverse: bool=False) -> int:
     count = defaultdict(int)
     product = 1
 
